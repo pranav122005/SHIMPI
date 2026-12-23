@@ -1,0 +1,95 @@
+<%- include('partials/header') %>
+
+<section class="cinematic-story" aria-label="SHIMPI tailoring story">
+  <div class="cinematic-story__sticky">
+    <video class="cinematic-story__video" muted playsinline preload="metadata" poster="/media/shimpi-brand-film-poster.jpg" src="/media/shimpi-brand-film.mp4" aria-label="SHIMPI tailoring film"></video>
+    <img class="cinematic-story__fallback" src="/media/shimpi-leather-brand.jpeg" alt="SHIMPI" aria-hidden="true">
+    <div class="cinematic-story__shade" aria-hidden="true"></div>
+    <div class="cinematic-story__copy" aria-live="polite">
+      <div class="cinematic-story__stage is-active" data-stage="0"><p>THE FOUNDATION</p><h2>Every piece begins with precision.</h2></div>
+      <div class="cinematic-story__stage" data-stage="1"><p>THE FIRST LAYER</p><h2>Crafted around your form.</h2></div>
+      <div class="cinematic-story__stage" data-stage="2"><p>THE FIT</p><h2>Every line. Every proportion.</h2></div>
+      <div class="cinematic-story__stage" data-stage="3"><p>THE DETAIL</p><h2>Designed with intention.</h2></div>
+      <div class="cinematic-story__stage" data-stage="4"><p>THE SILHOUETTE</p><h2>Structured around you.</h2></div>
+      <div class="cinematic-story__stage" data-stage="5"><p>YOUR SIGNATURE</p><h2>The details make it yours.</h2></div>
+      <div class="cinematic-story__stage cinematic-story__stage--final" data-stage="6"><p>SHIMPI</p><h2>Tailored for your identity.</h2></div>
+    </div>
+    <div class="cinematic-story__scroll-cue" aria-hidden="true"><span>Scroll to discover</span><i></i></div>
+  </div>
+</section>
+
+<section class="home-brand-intro home-reveal">
+  <p class="home-eyebrow">SHIMPI</p>
+  <p class="home-brand-intro__tagline">Tailored for your identity</p>
+  <h1>Clothing should not simply fit you.<br>It should be created around you.</h1>
+</section>
+
+<section class="home-build home-reveal">
+  <div class="mannequin-viewer" data-mannequin-viewer role="img" aria-label="Interactive SHIMPI tailoring mannequin" aria-busy="true">
+    <div class="mannequin-viewer__status"><span>SHIMPI</span><p>Preparing your fitting model...</p></div>
+    <p class="mannequin-viewer__fallback" role="status">Your browser cannot display the interactive fitting model.</p>
+    <p class="mannequin-viewer__hint" aria-hidden="true">Drag to rotate · Scroll to zoom</p>
+  </div>
+  <div class="home-build__copy">
+    <p class="home-eyebrow">The SHIMPI Collection</p>
+    <h2>Build your look.</h2>
+    <p class="home-lead">Designed by you. Tailored by us.</p>
+    <p>Choose your pieces, define your fit, and create a look that belongs to you.</p>
+    
+    <div class="garment-configurator" id="garmentConfigurator">
+      <div class="garment-configurator__header">
+        <p class="home-eyebrow">Customize your outfit</p>
+      </div>
+      <div class="garment-configurator__categories" id="garmentCategories">
+        <!-- Categories will be populated by JavaScript -->
+      </div>
+    </div>
+    
+    <a class="btn btn-gold" href="/shop">Start customizing</a>
+  </div>
+</section>
+
+<section class="home-principles home-reveal" aria-labelledby="principles-title">
+  <div class="home-section-heading"><p class="home-eyebrow">Bespoke, by nature</p><h2 id="principles-title">Made around you.</h2></div>
+  <div class="home-principles__list">
+    <article><span>01</span><h3>Your measurements</h3><p>Your proportions come first.</p></article>
+    <article><span>02</span><h3>Your design</h3><p>Every garment is chosen intentionally.</p></article>
+    <article><span>03</span><h3>Your identity</h3><p>The final piece is made for you.</p></article>
+  </div>
+</section>
+
+<section class="home-collection home-reveal" aria-labelledby="collection-title">
+  <div class="home-section-heading home-section-heading--split">
+    <div><p class="home-eyebrow">Collection</p><h2 id="collection-title">Selected pieces, crafted with intention.</h2></div>
+    <a class="home-text-link" href="/shop">Explore collection <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="home-collection__grid">
+    <% products.slice(0, 3).forEach(product => { %>
+      <article class="home-product">
+        <img src="<%= product.images && product.images[0] ? product.images[0] : 'https://via.placeholder.com/900x600?text=SHIMPI' %>" alt="<%= product.name %>">
+        <div class="home-product__meta"><p><%= product.category %></p><h3><%= product.name %></h3><span><%= formatCurrency(product.basePrice) %></span></div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="home-process home-reveal" aria-labelledby="process-title">
+  <div class="home-section-heading"><p class="home-eyebrow">The process</p><h2 id="process-title">How SHIMPI works.</h2></div>
+  <ol class="home-process__list">
+    <li><span>01</span><h3>Choose</h3><p>Select your garments.</p></li>
+    <li><span>02</span><h3>Customize</h3><p>Build your look.</p></li>
+    <li><span>03</span><h3>Measure</h3><p>Tell us your fit.</p></li>
+    <li><span>04</span><h3>Create</h3><p>We make it for you.</p></li>
+  </ol>
+</section>
+
+<section class="home-measurements home-reveal">
+  <div><p class="home-eyebrow">The perfect starting point</p><h2>Your fit, your measurements.</h2></div>
+  <div><p>Every SHIMPI piece begins with understanding your proportions.</p><a class="btn btn-outline-dark" href="/measurements">Start your measurements</a></div>
+</section>
+
+<section class="home-final-cta home-reveal">
+  <p class="home-eyebrow">SHIMPI</p><p class="home-final-cta__tagline">Tailored for your identity</p><h2>Ready to create yours?</h2><a class="btn btn-gold" href="/shop">Start your journey</a>
+</section>
+
+<%- include('partials/footer') %>
