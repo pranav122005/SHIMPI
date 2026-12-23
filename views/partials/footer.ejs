@@ -1,0 +1,53 @@
+  </div></main><footer class="shimpi-footer"><div class="shimpi-footer__inner"><div><div class="shimpi-footer__brand">SHIMPI</div><div class="shimpi-footer__tagline">Tailored for your identity</div></div><nav class="shimpi-footer__links" aria-label="Footer navigation"><a href="/shop">Collection</a><% if (currentUser) { %><a href="/measurements">Measurements</a><a href="/appointments">Appointments</a><a href="/orders">Orders</a><a href="/dashboard">Account</a><% } else { %><a href="/login">Sign in</a><a href="/register">Create account</a><% } %></nav></div></footer>
+<aside class="shimpi-floating-avatar" id="shimpiFloatingAvatar" aria-label="Your Look 3D Avatar">
+  <button type="button" class="shimpi-floating-avatar__pill" id="shimpiAvatarPill" aria-label="Open Your Look avatar">
+    <span>YOUR LOOK</span>
+    <span class="shimpi-floating-avatar__pill-count" id="shimpiPillCount">2</span>
+  </button>
+  <div class="shimpi-floating-avatar__card">
+    <div class="shimpi-floating-avatar__header">
+      <div>
+        <div class="shimpi-floating-avatar__title">YOUR LOOK</div>
+        <div class="shimpi-floating-avatar__count" id="shimpiAvatarLayerCount">2 layers active</div>
+      </div>
+      <div class="shimpi-floating-avatar__controls">
+        <button type="button" class="shimpi-floating-avatar__ctrl" id="shimpiAvatarExpandBtn" aria-label="Expand avatar panel" aria-expanded="false" title="Expand">⛶</button>
+        <button type="button" class="shimpi-floating-avatar__ctrl" id="shimpiAvatarMinBtn" aria-label="Minimize avatar panel" title="Minimize">−</button>
+        <button type="button" class="shimpi-floating-avatar__ctrl" id="shimpiAvatarCloseBtn" aria-label="Close avatar panel" title="Close">×</button>
+      </div>
+    </div>
+    <div class="shimpi-floating-avatar__stage" data-floating-avatar-viewer aria-busy="true">
+      <div class="shimpi-floating-avatar__status"><span>LOADING...</span></div>
+      <p class="shimpi-floating-avatar__fallback">3D preview unavailable.</p>
+      <span class="shimpi-floating-avatar__hint" aria-hidden="true">Drag to rotate</span>
+    </div>
+    <div class="shimpi-floating-avatar__layers">
+      <ul class="shimpi-floating-avatar__layer-list" id="shimpiAvatarLayerList"></ul>
+    </div>
+    <div class="shimpi-floating-avatar__customize" id="shimpiAvatarCustomize">
+      <div class="shimpi-floating-avatar__tabs" role="tablist">
+        <button type="button" class="shimpi-floating-avatar__tab is-active" id="tab-avatar" data-tab="avatar" role="tab" aria-selected="true">Body</button>
+        <button type="button" class="shimpi-floating-avatar__tab" id="tab-clothing" data-tab="clothing" role="tab" aria-selected="false">Clothing</button>
+        <button type="button" class="shimpi-floating-avatar__tab" id="tab-looks" data-tab="looks" role="tab" aria-selected="false">Looks</button>
+      </div>
+      <div class="shimpi-floating-avatar__panel is-active" id="panel-avatar" role="tabpanel">
+        <div class="shimpi-floating-avatar__section-label">Skin Tone</div>
+        <div class="shimpi-floating-avatar__swatches" id="skinToneSwatches" role="radiogroup" aria-label="Skin tone"></div>
+        <div class="shimpi-floating-avatar__section-label">Body Proportions</div>
+        <div class="shimpi-floating-avatar__sliders" id="bodySliders"></div>
+      </div>
+      <div class="shimpi-floating-avatar__panel" id="panel-clothing" role="tabpanel" hidden>
+        <div class="shimpi-floating-avatar__clothing" id="clothingCategories"></div>
+      </div>
+      <div class="shimpi-floating-avatar__panel" id="panel-looks" role="tabpanel" hidden>
+        <div class="shimpi-floating-avatar__looks-actions">
+          <button type="button" class="btn btn-sm btn-gold" id="saveLookBtn">Save Look</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" id="addLookToCartBtn">Add Look to Cart</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" id="createNewLookBtn">Customize</button>
+        </div>
+        <div class="shimpi-floating-avatar__saved-looks" id="savedLooksList"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+<script src="/js/shimpi.js"></script><script type="module" src="/js/mannequin.js"></script><script src="/js/garment-configurator.js"></script></body></html>
